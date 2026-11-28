@@ -69,7 +69,7 @@ export default function DeckDetailPage({
   if (loading) {
     return (
       <div className="max-w-3xl mx-auto flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+        <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
       </div>
     );
   }
@@ -77,7 +77,7 @@ export default function DeckDetailPage({
   if (!deck) {
     return (
       <div className="max-w-3xl mx-auto text-center py-16">
-        <p className="text-gray-500 mb-4">Deck not found</p>
+        <p className="text-ink-soft mb-4">Deck not found</p>
         <Link href="/dashboard/decks">
           <Button variant="outline">Back to decks</Button>
         </Link>
@@ -103,7 +103,7 @@ export default function DeckDetailPage({
       >
         <Link
           href="/dashboard/decks"
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 mb-6 transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink mb-6 transition-colors duration-150"
         >
           <ArrowLeft className="w-4 h-4" />
           All decks
@@ -111,8 +111,8 @@ export default function DeckDetailPage({
 
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-semibold text-gray-900 mb-1">{deck.name}</h1>
-            <p className="text-sm text-gray-500">
+            <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink mb-1">{deck.name}</h1>
+            <p className="text-sm text-ink-soft">
               {deck.total_cards} cards · Created {formatDate(deck.created_at)}
             </p>
           </div>
@@ -129,9 +129,10 @@ export default function DeckDetailPage({
             </Link>
             <Button
               variant="outline"
+              size="icon"
               onClick={() => setConfirmOpen(true)}
               aria-label="Delete deck"
-              className="text-red-600 hover:bg-red-50 hover:border-red-200"
+              className="text-coral-deep hover:bg-coral-soft hover:border-[#ddd0f7]"
             >
               <Trash2 className="w-4 h-4" />
             </Button>
@@ -150,15 +151,15 @@ export default function DeckDetailPage({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: Math.min(0.08 + i * 0.03, 0.3), duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-            className="rounded-xl border border-gray-100 bg-white p-5"
+            className="rounded-3xl border border-line bg-white p-6 shadow-soft"
           >
             <div className="flex items-start justify-between gap-4 mb-3">
-              <p className="font-medium text-gray-900 text-sm flex-1">{card.front}</p>
+              <p className="font-medium text-ink text-sm flex-1">{card.front}</p>
               <Badge variant={card.difficulty as "easy" | "medium" | "hard"}>{card.difficulty}</Badge>
             </div>
-            <p className="text-sm text-gray-600 leading-relaxed mb-3">{card.back}</p>
+            <p className="text-sm text-ink-soft leading-relaxed mb-3">{card.back}</p>
             {card.times_studied > 0 && (
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-ink-mute">
                 Studied {card.times_studied} time{card.times_studied !== 1 ? "s" : ""} ·{" "}
                 {Math.round((card.times_correct / card.times_studied) * 100)}% correct
               </p>
@@ -167,9 +168,9 @@ export default function DeckDetailPage({
         ))}
 
         {deck.flashcards.length === 0 && (
-          <div className="border border-dashed border-gray-200 rounded-xl p-12 text-center">
-            <BookOpen className="w-6 h-6 text-gray-300 mx-auto mb-2" />
-            <p className="text-sm text-gray-500">No flashcards in this deck</p>
+          <div className="border-2 border-dashed border-[#e3ded4] bg-white rounded-3xl p-12 text-center">
+            <BookOpen className="w-6 h-6 text-ink-mute mx-auto mb-2" />
+            <p className="text-sm text-ink-soft">No flashcards in this deck</p>
           </div>
         )}
       </div>

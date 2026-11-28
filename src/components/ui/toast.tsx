@@ -52,32 +52,25 @@ export function ToastProvider({
           {toasts.map((t) => (
             <motion.div
               key={t.id}
-              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              initial={{ opacity: 0, y: 10, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -6, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: -6, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
               className={cn(
-                "pointer-events-auto flex items-center gap-3 rounded-xl px-4 py-3 shadow-lg text-sm font-medium max-w-xs bg-white",
-                t.type === "success" && "border border-emerald-100",
-                t.type === "error" && "border border-red-100",
-                t.type === "info" && "border border-indigo-100"
+                "pointer-events-auto flex items-center gap-3 rounded-2xl px-4 py-3 shadow-soft text-sm font-medium max-w-xs bg-white border",
+                t.type === "success" && "border-[#d7e5d8]",
+                t.type === "error" && "border-[#ddd0f7]",
+                t.type === "info" && "border-[#e0dcec]"
               )}
             >
-              {t.type === "success" && (
-                <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
-              )}
-              {t.type === "error" && (
-                <XCircle className="w-4 h-4 text-red-500 shrink-0" />
-              )}
-              {t.type === "info" && (
-                <Info className="w-4 h-4 text-indigo-500 shrink-0" />
-              )}
-              <span className="text-gray-800">{t.message}</span>
+              {t.type === "success" && <CheckCircle className="w-4 h-4 text-sage-deep shrink-0" />}
+              {t.type === "error" && <XCircle className="w-4 h-4 text-coral-deep shrink-0" />}
+              {t.type === "info" && <Info className="w-4 h-4 text-lavender-deep shrink-0" />}
+              <span className="text-ink">{t.message}</span>
               <button
-                onClick={() =>
-                  setToasts((p) => p.filter((x) => x.id !== t.id))
-                }
-                className="ml-auto text-gray-400 hover:text-gray-600 transition-colors"
+                onClick={() => setToasts((p) => p.filter((x) => x.id !== t.id))}
+                aria-label="Dismiss"
+                className="ml-auto text-ink-mute hover:text-ink transition-colors duration-150"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

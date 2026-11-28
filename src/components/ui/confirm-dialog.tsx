@@ -36,7 +36,7 @@ export function ConfirmDialog({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2b2926]/30 backdrop-blur-[2px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -52,12 +52,12 @@ export function ConfirmDialog({
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl"
+            className="bg-white rounded-[28px] p-7 max-w-sm w-full shadow-soft border border-line"
           >
-            <h3 id="confirm-title" className="font-semibold text-gray-900 mb-1">
+            <h3 id="confirm-title" className="text-lg font-medium text-ink mb-1.5">
               {title}
             </h3>
-            <p className="text-sm text-gray-500 leading-relaxed mb-5">{description}</p>
+            <p className="text-sm text-ink-soft leading-relaxed mb-6">{description}</p>
             <div className="flex gap-2 justify-end">
               <Button variant="outline" onClick={onCancel} disabled={loading}>
                 Cancel

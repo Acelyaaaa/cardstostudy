@@ -11,9 +11,9 @@ import {
   MessageCircle,
   TrendingUp,
   Settings,
-  GraduationCap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Logo from "@/components/Logo";
 
 const nav = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -33,48 +33,43 @@ export default function Sidebar() {
   const email = user?.primaryEmailAddress?.emailAddress || "";
 
   return (
-    <aside className="hidden md:flex flex-col w-56 shrink-0 border-r border-gray-100 bg-white h-screen sticky top-0 z-30">
-      <Link href="/dashboard" className="flex items-center gap-2.5 px-5 h-14 border-b border-gray-100">
-        <div className="w-7 h-7 rounded-lg bg-violet-700 flex items-center justify-center">
-          <GraduationCap className="w-4 h-4 text-white" />
-        </div>
-        <span className="font-semibold text-gray-900 text-sm tracking-tight">Cards to Study</span>
+    <aside className="hidden md:flex flex-col w-60 shrink-0 m-3 mr-0 rounded-[28px] border border-line bg-white/70 backdrop-blur-sm h-[calc(100vh-1.5rem)] sticky top-3 z-30">
+      <Link href="/dashboard" className="flex items-center px-6 h-16">
+        <Logo />
       </Link>
 
-      <nav className="flex-1 py-4 px-3 flex flex-col gap-0.5 overflow-y-auto">
+      <nav className="flex-1 py-2 px-3 flex flex-col gap-1 overflow-y-auto">
         {nav.map(({ label, href, icon: Icon }) => {
           const active = href === "/dashboard" ? path === "/dashboard" : path.startsWith(href);
           return (
-            <Link key={href} href={href}>
+            <Link key={href} href={href} className="relative block">
+              {active && (
+                <motion.span
+                  layoutId="sidebar-active"
+                  className="absolute inset-0 rounded-full bg-white shadow-soft border border-line"
+                  transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                />
+              )}
               <span
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors duration-150 relative",
-                  active
-                    ? "bg-violet-50 text-violet-700 font-medium"
-                    : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
+                  "relative flex items-center gap-3 px-4 py-2.5 rounded-full text-sm transition-colors duration-150",
+                  active ? "text-ink font-medium" : "text-ink-soft hover:text-ink hover:bg-white/60"
                 )}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className={cn("w-4 h-4 shrink-0", active && "text-coral-deep")} />
                 {label}
-                {active && (
-                  <motion.span
-                    layoutId="sidebar-pill"
-                    className="absolute left-0 top-1 bottom-1 w-0.5 rounded-full bg-violet-600"
-                    transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                  />
-                )}
               </span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="border-t border-gray-100 p-3">
-        <div className="flex items-center gap-2.5 px-2 py-2 rounded-lg">
+      <div className="border-t border-line p-3">
+        <div className="flex items-center gap-3 px-2 py-2">
           <UserButton afterSignOutUrl="/" />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-gray-800 truncate">{name}</p>
-            <p className="text-xs text-gray-400 truncate">{email}</p>
+            <p className="text-sm font-medium text-ink truncate">{name}</p>
+            <p className="text-xs text-ink-mute truncate">{email}</p>
           </div>
         </div>
       </div>

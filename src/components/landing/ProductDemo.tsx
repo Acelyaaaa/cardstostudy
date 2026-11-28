@@ -9,9 +9,9 @@ const SpacedRepDemo = dynamic(() => import("./SpacedRepDemo"), { ssr: false });
 const TutorDemo = dynamic(() => import("./TutorDemo"), { ssr: false });
 
 const tabs = [
-  { id: "upload", icon: FileText, label: "Upload & generate", sublabel: "PDF to flashcards" },
-  { id: "study", icon: RotateCcw, label: "Spaced repetition", sublabel: "Study at the right time" },
-  { id: "tutor", icon: MessageSquare, label: "AI tutor", sublabel: "Ask anything" },
+  { id: "upload", icon: FileText, label: "Upload & generate", sublabel: "PDF to flashcards", chip: "bg-coral-soft", ic: "text-coral-deep" },
+  { id: "study", icon: RotateCcw, label: "Spaced repetition", sublabel: "Study at the right time", chip: "bg-sage", ic: "text-sage-deep" },
+  { id: "tutor", icon: MessageSquare, label: "AI tutor", sublabel: "Ask anything", chip: "bg-[#e4e0f0]", ic: "text-lavender-deep" },
 ];
 
 const demos = [UploadDemo, SpacedRepDemo, TutorDemo];
@@ -21,7 +21,7 @@ export default function ProductDemo() {
   const Demo = demos[active];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4 items-start">
+    <div className="grid grid-cols-1 md:grid-cols-[230px_1fr] gap-4 items-start">
       <div className="flex md:flex-col gap-2">
         {tabs.map((tab, i) => {
           const Icon = tab.icon;
@@ -30,39 +30,31 @@ export default function ProductDemo() {
             <button
               key={tab.id}
               onClick={() => setActive(i)}
-              className={`flex items-center gap-3 p-3.5 rounded-xl text-left w-full transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] ${
-                isActive ? "bg-white" : "hover:bg-white/10"
+              className={`flex items-center gap-3 p-3.5 rounded-3xl text-left w-full transition-[background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] ${
+                isActive ? "bg-white shadow-soft" : "bg-white/40 hover:bg-white/70"
               }`}
             >
-              <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                  isActive ? "bg-violet-50" : "bg-white/10"
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${isActive ? "text-violet-700" : "text-violet-100"}`} />
+              <div className={`w-10 h-10 rounded-2xl ${tab.chip} grid place-items-center shrink-0`}>
+                <Icon className={`w-4 h-4 ${tab.ic}`} />
               </div>
               <div className="min-w-0 hidden md:block">
-                <p className={`text-sm font-medium leading-tight ${isActive ? "text-gray-900" : "text-white"}`}>
-                  {tab.label}
-                </p>
-                <p className={`text-xs mt-0.5 ${isActive ? "text-gray-400" : "text-violet-200"}`}>
-                  {tab.sublabel}
-                </p>
+                <p className={`text-sm font-medium leading-tight ${isActive ? "text-ink" : "text-ink-soft"}`}>{tab.label}</p>
+                <p className="text-xs text-ink-mute mt-0.5">{tab.sublabel}</p>
               </div>
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-2xl border border-white/20 bg-[#fafafa] overflow-hidden">
-        <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-100 bg-white">
+      <div className="rounded-[28px] border border-line bg-cream overflow-hidden shadow-soft">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-line bg-white">
           <div className="flex gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-gray-200" />
-            <div className="w-2.5 h-2.5 rounded-full bg-gray-200" />
-            <div className="w-2.5 h-2.5 rounded-full bg-gray-200" />
+            <div className="w-2.5 h-2.5 rounded-full bg-coral" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#f3e3c3]" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#cfe0d1]" />
           </div>
-          <div className="flex-1 bg-gray-50 border border-gray-100 rounded h-5 mx-6 flex items-center px-2">
-            <span className="text-[11px] text-gray-400">cardstostudy.app/dashboard/{tabs[active].id}</span>
+          <div className="flex-1 bg-cream border border-line rounded-full h-6 mx-5 flex items-center px-3">
+            <span className="text-[11px] text-ink-mute">cardstostudy.app/dashboard/{tabs[active].id}</span>
           </div>
         </div>
 
@@ -73,7 +65,7 @@ export default function ProductDemo() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="h-[280px]"
+            className="h-[300px]"
           >
             <Demo />
           </motion.div>

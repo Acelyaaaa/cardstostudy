@@ -6,7 +6,6 @@ import { UserButton, useUser } from "@clerk/nextjs";
 import {
   Menu,
   X,
-  GraduationCap,
   LayoutDashboard,
   FileUp,
   BookOpen,
@@ -16,6 +15,7 @@ import {
   Settings,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Logo from "@/components/Logo";
 
 const nav = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -37,17 +37,14 @@ export default function MobileNav() {
 
   return (
     <>
-      <header className="md:hidden flex items-center justify-between px-4 h-14 border-b border-gray-100 bg-white sticky top-0 z-40">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-violet-700 flex items-center justify-center">
-            <GraduationCap className="w-4 h-4 text-white" />
-          </div>
-          <span className="font-semibold text-sm text-gray-900">Cards to Study</span>
+      <header className="md:hidden sticky top-3 z-40 mx-3 mt-3 flex items-center justify-between h-12 pl-4 pr-2 rounded-full border border-line bg-white/85 backdrop-blur shadow-soft">
+        <Link href="/dashboard">
+          <Logo />
         </Link>
         <button
           onClick={() => setOpen(true)}
           aria-label="Open menu"
-          className="p-1.5 text-gray-500 hover:text-gray-900 transition-colors duration-150"
+          className="p-2 text-ink-soft hover:text-ink transition-colors duration-150"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -55,44 +52,42 @@ export default function MobileNav() {
 
       {open && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-black/20" onClick={() => setOpen(false)} />
-          <nav className="absolute right-0 top-0 h-full w-64 bg-white shadow-xl flex flex-col">
-            <div className="flex items-center justify-between px-4 h-14 border-b border-gray-100">
-              <span className="font-semibold text-sm text-gray-900">Menu</span>
+          <div className="absolute inset-0 bg-[#2b2926]/25" onClick={() => setOpen(false)} />
+          <nav className="absolute right-3 top-3 bottom-3 w-64 rounded-[28px] bg-white border border-line shadow-soft flex flex-col">
+            <div className="flex items-center justify-between px-5 h-14">
+              <span className="font-medium text-sm text-ink">Menu</span>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="text-gray-400 hover:text-gray-700 transition-colors duration-150"
+                className="text-ink-mute hover:text-ink transition-colors duration-150"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="flex-1 py-4 px-3 flex flex-col gap-0.5">
+            <div className="flex-1 py-2 px-3 flex flex-col gap-1">
               {nav.map(({ label, href, icon: Icon }) => {
                 const active = href === "/dashboard" ? path === "/dashboard" : path.startsWith(href);
                 return (
                   <Link key={href} href={href} onClick={() => setOpen(false)}>
                     <span
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm",
-                        active
-                          ? "bg-violet-50 text-violet-700 font-medium"
-                          : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
+                        "flex items-center gap-3 px-4 py-2.5 rounded-full text-sm",
+                        active ? "bg-cream border border-line text-ink font-medium" : "text-ink-soft hover:text-ink hover:bg-cream"
                       )}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className={cn("w-4 h-4", active && "text-coral-deep")} />
                       {label}
                     </span>
                   </Link>
                 );
               })}
             </div>
-            <div className="border-t border-gray-100 p-4">
+            <div className="border-t border-line p-4">
               <div className="flex items-center gap-3">
                 <UserButton afterSignOutUrl="/" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-gray-800 truncate">{name}</p>
-                  <p className="text-xs text-gray-400 truncate">{email}</p>
+                  <p className="text-sm font-medium text-ink truncate">{name}</p>
+                  <p className="text-xs text-ink-mute truncate">{email}</p>
                 </div>
               </div>
             </div>

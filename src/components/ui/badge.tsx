@@ -14,10 +14,10 @@ export function Badge({
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
         {
-          "bg-gray-100 text-gray-600": variant === "default",
-          "bg-emerald-50 text-emerald-700": variant === "easy" || variant === "success",
-          "bg-amber-50 text-amber-700": variant === "medium" || variant === "warning",
-          "bg-red-50 text-red-700": variant === "hard",
+          "bg-lavender text-ink-soft": variant === "default",
+          "bg-sage text-sage-deep": variant === "easy" || variant === "success",
+          "bg-[#fff1dc] text-[#8a5a1f]": variant === "medium" || variant === "warning",
+          "bg-coral-soft text-coral-deep": variant === "hard",
         },
         className
       )}

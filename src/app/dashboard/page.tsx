@@ -72,7 +72,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="max-w-3xl mx-auto flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+        <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
       </div>
     );
   }
@@ -80,7 +80,7 @@ export default function DashboardPage() {
   if (error || !data) {
     return (
       <div className="max-w-3xl mx-auto text-center py-16">
-        <p className="text-gray-500 mb-4">We couldn&apos;t load your dashboard.</p>
+        <p className="text-ink-soft mb-4">We couldn&apos;t load your dashboard.</p>
         <Button variant="outline" onClick={() => setAttempt((a) => a + 1)}>Try again</Button>
       </div>
     );
@@ -96,9 +96,9 @@ export default function DashboardPage() {
   const studyHref = dueDecks.length === 1 ? `/dashboard/study?deckId=${dueDecks[0].id}` : "/dashboard/study";
 
   const statCards = [
-    { label: "Cards studied", value: stats?.total_cards_studied ?? 0, icon: Brain, color: "text-violet-600", bg: "bg-violet-50" },
-    { label: "Day streak", value: stats?.current_streak ?? 0, icon: Flame, color: "text-orange-500", bg: "bg-orange-50" },
-    { label: "Accuracy", value: `${Math.round(Number(stats?.overall_accuracy ?? 0))}%`, icon: Target, color: "text-emerald-500", bg: "bg-emerald-50" },
+    { label: "Cards studied", value: stats?.total_cards_studied ?? 0, icon: Brain, color: "text-lavender-deep", bg: "bg-lavender" },
+    { label: "Day streak", value: stats?.current_streak ?? 0, icon: Flame, color: "text-coral-deep", bg: "bg-coral-soft" },
+    { label: "Accuracy", value: `${Math.round(Number(stats?.overall_accuracy ?? 0))}%`, icon: Target, color: "text-sage-deep", bg: "bg-sage" },
   ];
 
   const actions = [
@@ -109,19 +109,21 @@ export default function DashboardPage() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <motion.div {...fadeUp(0)} className="mb-8">
-        <h1 className="text-xl font-semibold text-gray-900">Good {getTimeOfDay()}, {name}</h1>
-        <p className="text-sm text-gray-500 mt-0.5">Here&apos;s where you&apos;re at today.</p>
+      <motion.div {...fadeUp(0)} className="mb-9">
+        <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink">
+          Good {getTimeOfDay()}, <span className="font-hand text-[1.3em] leading-none text-coral-deep">{name}</span>
+        </h1>
+        <p className="text-sm text-ink-soft mt-1">Here&apos;s where you&apos;re at today.</p>
       </motion.div>
 
-      <motion.div {...fadeUp(0.04)} className="grid grid-cols-3 gap-4 mb-6">
+      <motion.div {...fadeUp(0.04)} className="grid grid-cols-3 gap-3 md:gap-4 mb-6">
         {statCards.map(({ label, value, icon: Icon, color, bg }) => (
-          <div key={label} className="rounded-xl border border-gray-100 bg-white p-5">
-            <div className={`w-8 h-8 rounded-lg ${bg} flex items-center justify-center mb-3`}>
+          <div key={label} className="rounded-3xl border border-line bg-white p-5 shadow-soft">
+            <div className={`w-9 h-9 rounded-2xl ${bg} flex items-center justify-center mb-4`}>
               <Icon className={`w-4 h-4 ${color}`} />
             </div>
-            <div className="text-2xl font-bold text-gray-900">{value}</div>
-            <div className="text-xs text-gray-500 mt-0.5">{label}</div>
+            <div className="text-3xl font-medium tracking-tight text-ink">{value}</div>
+            <div className="text-xs text-ink-mute mt-0.5">{label}</div>
           </div>
         ))}
       </motion.div>
@@ -129,31 +131,31 @@ export default function DashboardPage() {
       {decks.length > 0 && (
         <motion.div {...fadeUp(0.08)} className="mb-6">
           {totalDue > 0 ? (
-            <div className="rounded-xl border border-violet-100 bg-violet-50 p-5 flex items-center justify-between gap-4">
+            <div className="rounded-[28px] border border-[#ddd0f7] bg-coral-soft p-6 flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-xs text-violet-500 mb-1">Due for review</p>
-                <h3 className="font-semibold text-gray-900">
+                <p className="text-xs text-coral-deep mb-1">Due for review</p>
+                <h3 className="text-lg font-medium text-ink">
                   {totalDue} card{totalDue !== 1 ? "s" : ""} due
                 </h3>
-                <p className="text-sm text-gray-500 mt-1 truncate">
+                <p className="text-sm text-ink-soft mt-1 truncate">
                   {dueDecks.slice(0, 2).map((d) => `${d.name} (${d.due_count})`).join(", ")}
                   {dueDecks.length > 2 ? ` and ${dueDecks.length - 2} more` : ""}
                 </p>
               </div>
               <Link href={studyHref} className="shrink-0">
-                <Button size="sm" className="gap-1.5">
+                <Button variant="dark" size="sm" className="gap-1.5">
                   Review now <ArrowRight className="w-3.5 h-3.5" />
                 </Button>
               </Link>
             </div>
           ) : (
-            <div className="rounded-xl border border-gray-100 bg-white p-5 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <div className="rounded-[28px] border border-line bg-white p-6 flex items-center gap-4 shadow-soft">
+              <div className="w-10 h-10 rounded-2xl bg-sage flex items-center justify-center shrink-0">
+                <CheckCircle2 className="w-4 h-4 text-sage-deep" />
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900">You&apos;re all caught up</h3>
-                <p className="text-sm text-gray-500">
+                <h3 className="text-lg font-medium text-ink">You&apos;re all caught up</h3>
+                <p className="text-sm text-ink-soft">
                   {nextDue ? `Your next review is ${formatNextDue(nextDue)}.` : "Upload another PDF to keep going."}
                 </p>
               </div>
@@ -163,17 +165,17 @@ export default function DashboardPage() {
       )}
 
       <motion.div {...fadeUp(0.12)}>
-        <p className="text-xs font-medium text-gray-400 uppercase tracking-wide mb-3">Quick actions</p>
+        <p className="text-xs font-medium text-ink-mute uppercase tracking-wide mb-3">Quick actions</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {actions.map(({ href, icon: Icon, label, desc }) => (
             <Link key={href} href={href}>
-              <div className="flex items-center gap-3 p-4 rounded-xl border border-gray-100 bg-white hover:border-violet-200 transition-colors duration-150">
-                <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 text-gray-500" />
+              <div className="flex items-center gap-3 p-4 rounded-3xl border border-line bg-white hover:border-coral transition-colors duration-150">
+                <div className="w-9 h-9 rounded-2xl bg-cream flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4 text-ink-soft" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">{label}</p>
-                  <p className="text-xs text-gray-400">{desc}</p>
+                  <p className="text-sm font-medium text-ink">{label}</p>
+                  <p className="text-xs text-ink-mute">{desc}</p>
                 </div>
               </div>
             </Link>

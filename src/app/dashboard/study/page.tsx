@@ -30,18 +30,18 @@ type DeckSummary = {
 };
 
 const RESPONSES: { key: SrsResponse; label: string; cls: string }[] = [
-  { key: "again", label: "Again", cls: "bg-red-50 text-red-600 border-red-100 hover:bg-red-100" },
-  { key: "hard", label: "Hard", cls: "bg-amber-50 text-amber-600 border-amber-100 hover:bg-amber-100" },
-  { key: "good", label: "Good", cls: "bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-100" },
-  { key: "easy", label: "Easy", cls: "bg-violet-50 text-violet-600 border-violet-100 hover:bg-violet-100" },
+  { key: "again", label: "Again", cls: "bg-coral-soft text-coral-deep hover:bg-[#e4d9f8]" },
+  { key: "hard", label: "Hard", cls: "bg-[#fff1dc] text-[#8a5a1f] hover:bg-[#ffe9c9]" },
+  { key: "good", label: "Good", cls: "bg-sage text-sage-deep hover:bg-[#dce7dc]" },
+  { key: "easy", label: "Easy", cls: "bg-lavender text-lavender-deep hover:bg-[#e5e2ee]" },
 ];
 
 function HowItWorks({ onClose }: { onClose: () => void }) {
   const rows = [
-    { label: "Again", time: "tomorrow", desc: "You forgot it. It also comes back at the end of this session.", color: "bg-red-50 text-red-700 border-red-100" },
-    { label: "Hard", time: "in about 2 days", desc: "You remembered with effort.", color: "bg-amber-50 text-amber-700 border-amber-100" },
-    { label: "Good", time: "in about 3 days", desc: "You knew it.", color: "bg-emerald-50 text-emerald-700 border-emerald-100" },
-    { label: "Easy", time: "in about 5 days", desc: "You nailed it.", color: "bg-violet-50 text-violet-700 border-violet-100" },
+    { label: "Again", time: "tomorrow", desc: "You forgot it. It also comes back at the end of this session.", color: "bg-coral-soft text-coral-deep" },
+    { label: "Hard", time: "in about 2 days", desc: "You remembered with effort.", color: "bg-[#fff1dc] text-[#8a5a1f]" },
+    { label: "Good", time: "in about 3 days", desc: "You knew it.", color: "bg-sage text-sage-deep" },
+    { label: "Easy", time: "in about 5 days", desc: "You nailed it.", color: "bg-lavender text-lavender-deep" },
   ];
   return (
     <motion.div
@@ -49,7 +49,7 @@ function HowItWorks({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2b2926]/30 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <motion.div
@@ -58,20 +58,20 @@ function HowItWorks({ onClose }: { onClose: () => void }) {
         exit={{ scale: 0.98, opacity: 0 }}
         transition={{ duration: 0.2, ease: EASE }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl"
+        className="bg-white rounded-[28px] p-7 max-w-md w-full shadow-soft border border-line"
       >
-        <div className="flex items-start justify-between mb-4">
+        <div className="flex items-start justify-between mb-5">
           <div>
-            <h3 className="font-semibold text-gray-900">How spaced repetition works</h3>
-            <p className="text-xs text-gray-500 mt-0.5">Your rating decides when you see the card next.</p>
+            <h3 className="text-lg font-medium text-ink">How spaced repetition works</h3>
+            <p className="text-xs text-ink-mute mt-0.5">Your rating decides when you see the card next.</p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-gray-400 hover:text-gray-600 transition-colors duration-150">
+          <button onClick={onClose} aria-label="Close" className="text-ink-mute hover:text-ink transition-colors duration-150">
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {rows.map(({ label, time, desc, color }) => (
-            <div key={label} className={`rounded-lg border p-3 ${color}`}>
+            <div key={label} className={`rounded-2xl p-3.5 ${color}`}>
               <div className="flex items-center justify-between mb-1">
                 <span className="font-medium text-sm">{label}</span>
                 <span className="text-xs opacity-80">due again {time}</span>
@@ -80,12 +80,12 @@ function HowItWorks({ onClose }: { onClose: () => void }) {
             </div>
           ))}
         </div>
-        <p className="text-xs text-gray-500 mt-4 leading-relaxed">
-          A card is <strong>due</strong> once its review date arrives, and new cards are due straight away. Cards that
+        <p className="text-xs text-ink-mute mt-5 leading-relaxed">
+          A card is <strong className="text-ink-soft">due</strong> once its review date arrives, and new cards are due straight away. Cards that
           are due show up in your study decks and on your Overview. Times shown are for a first review; each time you
           get a card right, the gap grows.
         </p>
-        <Button onClick={onClose} className="w-full mt-5">Got it</Button>
+        <Button onClick={onClose} variant="dark" className="w-full mt-6">Got it</Button>
       </motion.div>
     </motion.div>
   );
@@ -106,23 +106,23 @@ function DeckPicker() {
   }, []);
 
   if (error) {
-    return <div className="max-w-xl mx-auto text-center py-16 text-gray-500">We couldn&apos;t load your decks.</div>;
+    return <div className="max-w-xl mx-auto text-center py-16 text-ink-soft">We couldn&apos;t load your decks.</div>;
   }
   if (!decks) {
     return (
       <div className="max-w-xl mx-auto flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+        <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
       </div>
     );
   }
   if (decks.length === 0) {
     return (
       <div className="max-w-xl mx-auto text-center py-16">
-        <div className="w-12 h-12 rounded-2xl bg-violet-50 flex items-center justify-center mx-auto mb-4">
-          <BookOpen className="w-5 h-5 text-violet-500" />
+        <div className="w-14 h-14 rounded-3xl bg-coral-soft flex items-center justify-center mx-auto mb-5">
+          <BookOpen className="w-5 h-5 text-coral-deep" />
         </div>
-        <h2 className="font-semibold text-gray-900 mb-1">Nothing to study yet</h2>
-        <p className="text-sm text-gray-500 mb-6">Upload a PDF to create your first deck.</p>
+        <h2 className="text-lg font-medium text-ink mb-1">Nothing to study yet</h2>
+        <p className="text-sm text-ink-soft mb-6">Upload a PDF to create your first deck.</p>
         <Link href="/dashboard/upload">
           <Button className="gap-2"><FileUp className="w-4 h-4" /> Upload a PDF</Button>
         </Link>
@@ -135,33 +135,33 @@ function DeckPicker() {
 
   return (
     <div className="max-w-xl mx-auto">
-      <h1 className="text-xl font-semibold text-gray-900 mb-1">Study</h1>
-      <p className="text-sm text-gray-500 mb-1">
+      <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink mb-1">Study</h1>
+      <p className="text-sm text-ink-soft mb-1">
         {totalDue > 0
           ? `${totalDue} card${totalDue !== 1 ? "s" : ""} due for review. Choose a deck to start.`
           : "You're all caught up. Nothing is due right now."}
       </p>
-      <p className="text-xs text-gray-400 mb-6">
+      <p className="text-xs text-ink-mute mb-7">
         A card is due when its review date arrives. New cards are due straight away, and the time you choose after
         each answer sets the next date.
       </p>
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         {sorted.map((d) => (
           <Link key={d.id} href={`/dashboard/study?deckId=${d.id}`}>
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white p-4 hover:border-violet-200 transition-colors duration-150">
+            <div className="flex items-center justify-between gap-3 rounded-3xl border border-line bg-white p-5 shadow-soft hover:border-coral transition-colors duration-150">
               <div className="min-w-0">
-                <p className="font-medium text-gray-900 truncate">{d.name}</p>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="font-medium text-ink truncate">{d.name}</p>
+                <p className="text-xs text-ink-mute mt-0.5">
                   {d.total_cards} cards
                   {d.due_count === 0 && d.next_due ? ` · next review ${formatNextDue(d.next_due)}` : ""}
                 </p>
               </div>
               {d.due_count > 0 ? (
-                <span className="shrink-0 rounded-full bg-violet-50 text-violet-700 text-xs font-medium px-2.5 py-1">
+                <span className="shrink-0 rounded-full bg-coral-soft text-coral-deep text-xs font-medium px-3 py-1">
                   {d.due_count} due
                 </span>
               ) : (
-                <span className="shrink-0 text-xs text-gray-400">Up to date</span>
+                <span className="shrink-0 text-xs text-ink-mute">Up to date</span>
               )}
             </div>
           </Link>
@@ -220,7 +220,7 @@ function StudyFlow({ deckId }: { deckId: string }) {
         total: s.total + 1,
       }));
 
-      // "Again" puts the card back at the end of this session.
+       
       const requeue = response === "again";
       const queueLength = requeue ? cards.length + 1 : cards.length;
       if (requeue) setCards((c) => [...c, current]);
@@ -243,7 +243,7 @@ function StudyFlow({ deckId }: { deckId: string }) {
   if (loading) {
     return (
       <div className="max-w-xl mx-auto flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+        <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
       </div>
     );
   }
@@ -251,7 +251,7 @@ function StudyFlow({ deckId }: { deckId: string }) {
   if (error) {
     return (
       <div className="max-w-xl mx-auto text-center py-16">
-        <p className="text-gray-500 mb-4">We couldn&apos;t load this deck.</p>
+        <p className="text-ink-soft mb-4">We couldn&apos;t load this deck.</p>
         <Link href="/dashboard/study"><Button variant="outline">Back to study</Button></Link>
       </div>
     );
@@ -260,11 +260,11 @@ function StudyFlow({ deckId }: { deckId: string }) {
   if (cards.length === 0) {
     return (
       <div className="max-w-xl mx-auto text-center py-16">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center mx-auto mb-4">
-          <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+        <div className="w-14 h-14 rounded-3xl bg-sage flex items-center justify-center mx-auto mb-5">
+          <CheckCircle2 className="w-5 h-5 text-sage-deep" />
         </div>
-        <h2 className="font-semibold text-gray-900 mb-1">All caught up</h2>
-        <p className="text-sm text-gray-500 mb-6">
+        <h2 className="text-lg font-medium text-ink mb-1">All caught up</h2>
+        <p className="text-sm text-ink-soft mb-6">
           No cards are due in this deck right now. Cards come back on the date you chose when you rated them.
         </p>
         <Link href="/dashboard/study"><Button variant="outline">Back to study</Button></Link>
@@ -277,26 +277,26 @@ function StudyFlow({ deckId }: { deckId: string }) {
     return (
       <div className="max-w-xl mx-auto text-center py-16">
         <motion.div initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.25, ease: EASE }}>
-          <div className="w-14 h-14 rounded-2xl bg-violet-50 flex items-center justify-center mx-auto mb-4">
-            <Trophy className="w-6 h-6 text-violet-600" />
+          <div className="w-16 h-16 rounded-[28px] bg-coral-soft flex items-center justify-center mx-auto mb-5">
+            <Trophy className="w-6 h-6 text-coral-deep" />
           </div>
-          <h2 className="text-xl font-semibold text-gray-900 mb-1">Session complete</h2>
-          <p className="text-sm text-gray-500 mb-8">
+          <h2 className="text-3xl font-medium tracking-[-0.02em] text-ink mb-1">Session complete</h2>
+          <p className="text-sm text-ink-soft mb-8">
             You reviewed {sessionStats.total} card{sessionStats.total !== 1 ? "s" : ""} with {accuracy}% accuracy.
             Each one will come back on the date you chose.
           </p>
           <div className="grid grid-cols-3 gap-3 mb-8 max-w-sm mx-auto">
-            <div className="rounded-xl border border-gray-100 bg-white p-4">
-              <p className="text-2xl font-bold text-gray-900">{sessionStats.total}</p>
-              <p className="text-xs text-gray-500">Reviewed</p>
+            <div className="rounded-3xl border border-line bg-white p-4 shadow-soft">
+              <p className="text-2xl font-medium text-ink">{sessionStats.total}</p>
+              <p className="text-xs text-ink-mute">Reviewed</p>
             </div>
-            <div className="rounded-xl border border-gray-100 bg-white p-4">
-              <p className="text-2xl font-bold text-emerald-500">{sessionStats.correct}</p>
-              <p className="text-xs text-gray-500">Remembered</p>
+            <div className="rounded-3xl border border-line bg-white p-4 shadow-soft">
+              <p className="text-2xl font-medium text-sage-deep">{sessionStats.correct}</p>
+              <p className="text-xs text-ink-mute">Remembered</p>
             </div>
-            <div className="rounded-xl border border-gray-100 bg-white p-4">
-              <p className="text-2xl font-bold text-violet-600">{accuracy}%</p>
-              <p className="text-xs text-gray-500">Accuracy</p>
+            <div className="rounded-3xl border border-line bg-white p-4 shadow-soft">
+              <p className="text-2xl font-medium text-coral-deep">{accuracy}%</p>
+              <p className="text-xs text-ink-mute">Accuracy</p>
             </div>
           </div>
           <div className="flex gap-3 justify-center">
@@ -315,25 +315,25 @@ function StudyFlow({ deckId }: { deckId: string }) {
       <AnimatePresence>{showHelp && <HowItWorks onClose={() => setShowHelp(false)} />}</AnimatePresence>
 
       <div className="flex items-center justify-between mb-4">
-        <Link href="/dashboard/study" className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors duration-150">
+        <Link href="/dashboard/study" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink transition-colors duration-150">
           <ArrowLeft className="w-4 h-4" /> Exit
         </Link>
         <div className="flex items-center gap-3">
-          <div className="text-xs text-gray-500 truncate max-w-[200px]">
+          <div className="text-xs text-ink-mute truncate max-w-[200px]">
             {currentIndex + 1} of {cards.length} due · {deckName}
           </div>
           <button
             onClick={() => setShowHelp(true)}
-            className="flex items-center gap-1 text-xs text-violet-600 hover:text-violet-700 transition-colors duration-150"
+            className="flex items-center gap-1 text-xs text-coral-deep hover:text-ink transition-colors duration-150"
           >
             <Info className="w-3.5 h-3.5" /> How it works
           </button>
         </div>
       </div>
 
-      <div className="h-1 w-full bg-gray-100 rounded-full mb-8 overflow-hidden">
+      <div className="h-1.5 w-full bg-[#f1ede5] rounded-full mb-8 overflow-hidden">
         <motion.div
-          className="h-full bg-violet-600 rounded-full"
+          className="h-full bg-coral rounded-full"
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.3, ease: EASE }}
@@ -360,28 +360,28 @@ function StudyFlow({ deckId }: { deckId: string }) {
               style={{ transformStyle: "preserve-3d", width: "100%", height: "100%", position: "relative" }}
             >
               <div
-                className="absolute inset-0 rounded-2xl border border-gray-100 bg-white p-8 flex flex-col shadow-sm"
+                className="absolute inset-0 rounded-[32px] border border-line bg-white p-8 flex flex-col shadow-soft"
                 style={{ backfaceVisibility: "hidden" }}
               >
                 <div className="flex justify-between items-start mb-6">
                   <Badge variant={current.difficulty as "easy" | "medium" | "hard"}>{current.difficulty}</Badge>
-                  <span className="text-xs text-gray-400 uppercase tracking-wide">Question</span>
+                  <span className="text-xs text-ink-mute uppercase tracking-wide">Question</span>
                 </div>
                 <div className="flex-1 flex items-center justify-center">
-                  <p className="text-lg font-medium text-gray-900 leading-relaxed text-center">{current.front}</p>
+                  <p className="text-xl font-medium text-ink leading-relaxed text-center tracking-tight">{current.front}</p>
                 </div>
-                <p className="text-xs text-gray-300 text-center mt-6">Click to reveal answer</p>
+                <p className="text-xs text-ink-mute text-center mt-6">Click to reveal answer</p>
               </div>
 
               <div
-                className="absolute inset-0 rounded-2xl border border-violet-100 bg-violet-50 p-6 flex flex-col shadow-sm"
+                className="absolute inset-0 rounded-[32px] border border-[#ddd0f7] bg-coral-soft p-7 flex flex-col"
                 style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
               >
-                <span className="text-xs text-violet-400 uppercase tracking-wide mb-3">Answer</span>
+                <span className="text-xs text-coral-deep uppercase tracking-wide mb-3">Answer</span>
                 <div className="flex-1 overflow-y-auto pr-1">
-                  <p className="text-sm text-violet-900 leading-relaxed">{current.back}</p>
+                  <p className="text-sm text-ink leading-relaxed">{current.back}</p>
                 </div>
-                <p className="text-xs text-violet-400 text-center mt-3 pt-2 border-t border-violet-100">
+                <p className="text-xs text-coral-deep text-center mt-3 pt-3 border-t border-[#ddd0f7]">
                   How well did you remember this?
                 </p>
               </div>
@@ -406,7 +406,7 @@ function StudyFlow({ deckId }: { deckId: string }) {
                     key={key}
                     disabled={submitting}
                     onClick={() => handleResponse(key)}
-                    className={`flex flex-col items-center py-3 rounded-xl border transition-[background-color,transform] duration-150 active:scale-[0.97] disabled:opacity-50 ${cls}`}
+                    className={`flex flex-col items-center py-3 rounded-3xl transition-[background-color,transform] duration-150 active:scale-[0.97] disabled:opacity-50 ${cls}`}
                   >
                     <span className="text-sm font-medium">{label}</span>
                     <span className="text-xs opacity-70 mt-0.5">{formatInterval(interval)}</span>
@@ -414,7 +414,7 @@ function StudyFlow({ deckId }: { deckId: string }) {
                 );
               })}
             </div>
-            <p className="text-xs text-center text-gray-400 mt-2">
+            <p className="text-xs text-center text-ink-mute mt-3">
               The time under each button is when this card will be due again.
             </p>
           </motion.div>
@@ -422,7 +422,7 @@ function StudyFlow({ deckId }: { deckId: string }) {
       </AnimatePresence>
 
       {!flipped && (
-        <p className="text-xs text-center text-gray-400 mt-2">
+        <p className="text-xs text-center text-ink-mute mt-2">
           Try to answer in your head first, then click to reveal.
         </p>
       )}
@@ -440,7 +440,7 @@ export default function StudyPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-[50vh]">
-          <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+          <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
         </div>
       }
     >

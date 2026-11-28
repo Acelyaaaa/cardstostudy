@@ -31,18 +31,18 @@ function FlipCard({ card }: { card: Card }) {
         }}
       >
         <div
-          className="absolute inset-0 rounded-xl border border-gray-100 bg-white p-4 flex flex-col justify-between overflow-hidden"
+          className="absolute inset-0 rounded-3xl border border-line bg-white p-5 flex flex-col justify-between overflow-hidden shadow-soft"
           style={{ backfaceVisibility: "hidden" }}
         >
-          <Badge variant={card.difficulty as "easy" | "medium" | "hard"}>{card.difficulty}</Badge>
-          <p className="text-sm font-medium text-gray-800 leading-snug">{card.front}</p>
-          <p className="text-xs text-gray-300">Click to flip</p>
+          <Badge variant={card.difficulty as "easy" | "medium" | "hard"} className="self-start">{card.difficulty}</Badge>
+          <p className="text-sm font-medium text-ink leading-snug">{card.front}</p>
+          <p className="text-xs text-ink-mute">Click to flip</p>
         </div>
         <div
-          className="absolute inset-0 rounded-xl border border-violet-100 bg-violet-50 p-4 flex items-center overflow-y-auto"
+          className="absolute inset-0 rounded-3xl border border-[#ddd0f7] bg-coral-soft p-5 flex items-center overflow-y-auto"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
-          <p className="text-xs text-violet-800 leading-relaxed">{card.back}</p>
+          <p className="text-xs text-ink leading-relaxed">{card.back}</p>
         </div>
       </div>
     </div>
@@ -152,10 +152,10 @@ export default function UploadPage() {
         transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
         className="mb-8"
       >
-        <h1 className="text-xl font-semibold text-gray-900 mb-1">Upload notes</h1>
-        <p className="text-sm text-gray-500">Drop in a PDF and get 5 flashcards covering its key ideas.</p>
+        <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink mb-1">Upload notes</h1>
+        <p className="text-sm text-ink-soft">Drop in a PDF and get 5 flashcards covering its key ideas.</p>
         {usage && (
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-ink-mute mt-1">
             {Math.max(usage.limit - usage.used, 0)} of {usage.limit} free PDFs left this month
           </p>
         )}
@@ -165,7 +165,7 @@ export default function UploadPage() {
         {stage === "idle" && (
           <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
             {limitReached && (
-              <div className="mb-4 rounded-xl border border-amber-100 bg-amber-50 p-4 text-sm text-amber-700">
+              <div className="mb-4 rounded-2xl border border-[#f3e3c3] bg-[#fff8ea] p-4 text-sm text-[#8a5a1f]">
                 You&apos;ve used all {usage?.limit} free PDFs this month. They reset on the 1st.
               </div>
             )}
@@ -177,9 +177,9 @@ export default function UploadPage() {
               onDragLeave={() => setDragOver(false)}
               onDrop={onDrop}
               onClick={() => inputRef.current?.click()}
-              className={`border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer transition-colors duration-150 ${
+              className={`border-2 border-dashed rounded-[32px] p-14 text-center cursor-pointer transition-colors duration-150 ${
                 limitReached ? "opacity-50 pointer-events-none " : ""
-              }${dragOver ? "border-violet-400 bg-violet-50" : "border-gray-200 hover:border-violet-300 hover:bg-gray-50"}`}
+              }${dragOver ? "border-coral bg-coral-soft" : "border-[#e3ded4] bg-white hover:border-coral hover:bg-[#faf8ff]"}`}
             >
               <input
                 ref={inputRef}
@@ -192,29 +192,29 @@ export default function UploadPage() {
                   e.target.value = ""; // lets the same file be picked again
                 }}
               />
-              <div className="w-12 h-12 rounded-2xl bg-violet-50 flex items-center justify-center mx-auto mb-4">
-                <FileUp className={`w-6 h-6 ${dragOver ? "text-violet-700" : "text-violet-500"}`} />
+              <div className="w-14 h-14 rounded-3xl bg-coral-soft flex items-center justify-center mx-auto mb-5">
+                <FileUp className="w-6 h-6 text-coral-deep" />
               </div>
-              <p className="font-medium text-gray-700 mb-1">Drag your PDF here</p>
-              <p className="text-sm text-gray-400">or click to browse · up to 3MB</p>
+              <p className="font-medium text-ink mb-1">Drag your PDF here</p>
+              <p className="text-sm text-ink-mute">or click to browse · up to 3MB</p>
             </div>
           </motion.div>
         )}
 
         {stage === "processing" && (
           <motion.div key="processing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="text-center py-16">
-            <div className="w-12 h-12 rounded-2xl bg-violet-50 flex items-center justify-center mx-auto mb-5">
-              <Loader2 className="w-6 h-6 text-violet-600 animate-spin" />
+            <div className="w-14 h-14 rounded-3xl bg-coral-soft flex items-center justify-center mx-auto mb-5">
+              <Loader2 className="w-6 h-6 text-coral-deep animate-spin" />
             </div>
-            <p className="font-medium text-gray-800 mb-1">Reading your notes…</p>
-            <p className="text-sm text-gray-400">This usually takes 10–30 seconds</p>
+            <p className="font-medium text-ink mb-1">Reading your notes…</p>
+            <p className="text-sm text-ink-mute">This usually takes 10–30 seconds</p>
           </motion.div>
         )}
 
         {stage === "error" && (
           <motion.div key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="text-center py-16">
-            <p className="font-medium text-gray-800 mb-1">Hmm, something went wrong</p>
-            <p className="text-sm text-red-500 mb-6">{errorMsg}</p>
+            <p className="font-medium text-ink mb-1">Hmm, something went wrong</p>
+            <p className="text-sm text-coral-deep mb-6">{errorMsg}</p>
             <Button onClick={reset} variant="outline">Try again</Button>
           </motion.div>
         )}
@@ -222,16 +222,16 @@ export default function UploadPage() {
         {stage === "done" && (
           <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center shrink-0">
-                <CheckCircle className="w-4 h-4 text-emerald-500" />
+              <div className="w-9 h-9 rounded-full bg-sage flex items-center justify-center shrink-0">
+                <CheckCircle className="w-4 h-4 text-sage-deep" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-medium text-gray-900 truncate">{deckName}</p>
-                <p className="text-xs text-gray-500 truncate">
+                <p className="font-medium text-ink truncate">{deckName}</p>
+                <p className="text-xs text-ink-mute truncate">
                   {cards.length} flashcards from {fileName} · saved to My decks
                 </p>
               </div>
-              <button onClick={reset} aria-label="Start over" className="text-gray-400 hover:text-gray-600 transition-colors duration-150">
+              <button onClick={reset} aria-label="Start over" className="text-ink-mute hover:text-ink transition-colors duration-150">
                 <X className="w-4 h-4" />
               </button>
             </div>

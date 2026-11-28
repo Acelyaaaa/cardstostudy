@@ -8,11 +8,13 @@ import { useToast } from "@/components/ui/toast";
 
 type Usage = { used: number; limit: number; messagesPerSession?: number };
 
+const section = "rounded-[28px] border border-line bg-white p-6 mb-4 shadow-soft";
+
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 py-3 border-b border-gray-50 last:border-0">
-      <span className="text-sm text-gray-500">{label}</span>
-      <span className="text-sm text-gray-900 truncate">{value}</span>
+    <div className="flex items-center justify-between gap-4 py-3 border-b border-[#f4f1ea] last:border-0">
+      <span className="text-sm text-ink-soft">{label}</span>
+      <span className="text-sm text-ink truncate">{value}</span>
     </div>
   );
 }
@@ -67,11 +69,11 @@ export default function SettingsPage() {
         onCancel={() => setConfirmOpen(false)}
       />
 
-      <h1 className="text-xl font-semibold text-gray-900 mb-8">Settings</h1>
+      <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink mb-8">Settings</h1>
 
-      <section className="rounded-xl border border-gray-100 bg-white p-5 mb-4">
+      <section className={section}>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="font-semibold text-gray-900">Account</h2>
+          <h2 className="text-lg font-medium text-ink">Account</h2>
           <Button size="sm" variant="outline" onClick={() => openUserProfile()}>
             Manage account
           </Button>
@@ -80,28 +82,28 @@ export default function SettingsPage() {
         <Row label="Email" value={email} />
       </section>
 
-      <section className="rounded-xl border border-gray-100 bg-white p-5 mb-4">
-        <h2 className="font-semibold text-gray-900 mb-2">Plan</h2>
+      <section className={section}>
+        <h2 className="text-lg font-medium text-ink mb-2">Plan</h2>
         <Row label="Current plan" value={plan === "premium" ? "Premium" : "Free"} />
         <Row label="PDFs this month" value={pdfs ? `${pdfs.used} of ${pdfs.limit} used` : "—"} />
         <Row label="Tutor sessions this month" value={tutor ? `${tutor.used} of ${tutor.limit} used` : "—"} />
         <Row label="Messages per tutor session" value={tutor?.messagesPerSession ? `${tutor.messagesPerSession}` : "—"} />
-        <p className="text-xs text-gray-400 mt-3">
-          Limits reset on the 1st of each month.{plan === "free" ? " Paid plans are coming soon." : ""}
+        <p className="text-xs text-ink-mute mt-3">
+          Limits reset on the 1st of each month.{plan === "free" ? " Paid plans are not a." : ""}
         </p>
       </section>
 
-      <section className="rounded-xl border border-gray-100 bg-white p-5 mb-4">
-        <h2 className="font-semibold text-gray-900 mb-2">Legal</h2>
-        <div className="flex gap-4 text-sm">
-          <Link href="/privacy" className="text-violet-700 hover:underline">Privacy Policy</Link>
-          <Link href="/terms" className="text-violet-700 hover:underline">Terms of Service</Link>
+      <section className={section}>
+        <h2 className="text-lg font-medium text-ink mb-2">Legal</h2>
+        <div className="flex gap-5 text-sm">
+          <Link href="/privacy" className="text-coral-deep hover:underline">Privacy Policy</Link>
+          <Link href="/terms" className="text-coral-deep hover:underline">Terms of Service</Link>
         </div>
       </section>
 
-      <section className="rounded-xl border border-red-100 bg-white p-5">
-        <h2 className="font-semibold text-gray-900 mb-1">Delete account</h2>
-        <p className="text-sm text-gray-500 mb-4">
+      <section className="rounded-[28px] border border-[#ddd0f7] bg-white p-6">
+        <h2 className="text-lg font-medium text-ink mb-1">Delete account</h2>
+        <p className="text-sm text-ink-soft mb-4">
           Permanently delete your account and all your data. You can export your decks first from each deck&apos;s page.
         </p>
         <Button variant="danger" onClick={() => setConfirmOpen(true)}>Delete my account</Button>

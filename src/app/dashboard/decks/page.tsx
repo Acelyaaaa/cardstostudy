@@ -56,7 +56,7 @@ export default function DecksPage() {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+        <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
       </div>
     );
   }
@@ -64,7 +64,7 @@ export default function DecksPage() {
   if (error) {
     return (
       <div className="max-w-4xl mx-auto text-center py-16">
-        <p className="text-gray-500 mb-4">We couldn&apos;t load your decks.</p>
+        <p className="text-ink-soft mb-4">We couldn&apos;t load your decks.</p>
         <Button variant="outline" onClick={() => window.location.reload()}>Try again</Button>
       </div>
     );
@@ -88,8 +88,8 @@ export default function DecksPage() {
         className="flex items-center justify-between mb-8"
       >
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">My decks</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
+          <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink">My decks</h1>
+          <p className="text-sm text-ink-soft mt-1">
             {decks.length} saved deck{decks.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -101,12 +101,12 @@ export default function DecksPage() {
       </motion.div>
 
       {decks.length === 0 ? (
-        <div className="border border-dashed border-gray-200 rounded-2xl p-14 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-violet-50 flex items-center justify-center mx-auto mb-4">
-            <BookOpen className="w-5 h-5 text-violet-500" />
+        <div className="border-2 border-dashed border-[#e3ded4] bg-white rounded-[32px] p-16 text-center">
+          <div className="w-14 h-14 rounded-3xl bg-coral-soft flex items-center justify-center mx-auto mb-5">
+            <BookOpen className="w-5 h-5 text-coral-deep" />
           </div>
-          <p className="font-medium text-gray-700 mb-1">No decks yet</p>
-          <p className="text-sm text-gray-400 mb-6">Upload your first PDF to get started</p>
+          <p className="font-medium text-ink mb-1">No decks yet</p>
+          <p className="text-sm text-ink-mute mb-6">Upload your first PDF to get started</p>
           <Link href="/dashboard/upload">
             <Button className="gap-2">
               <FileUp className="w-4 h-4" /> Upload a PDF
@@ -114,47 +114,47 @@ export default function DecksPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {decks.map((deck, i) => (
             <motion.div
               key={deck.id}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(i * 0.04, 0.2), duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-              className="group rounded-xl border border-gray-100 bg-white p-5 hover:border-violet-200 transition-colors duration-150"
+              className="group rounded-[28px] border border-line bg-white p-6 shadow-soft hover:border-coral transition-colors duration-150"
             >
-              <div className="flex items-start justify-between mb-3">
+              <div className="flex items-start justify-between mb-4">
                 <div className="min-w-0 flex-1">
                   <Link href={`/dashboard/decks/${deck.id}`}>
-                    <h3 className="font-semibold text-gray-900 truncate hover:text-violet-700 transition-colors duration-150">
+                    <h3 className="text-lg font-medium text-ink truncate hover:text-coral-deep transition-colors duration-150">
                       {deck.name}
                     </h3>
                   </Link>
-                  <p className="text-xs text-gray-400 mt-0.5">
+                  <p className="text-xs text-ink-mute mt-0.5">
                     {deck.total_cards} card{deck.total_cards !== 1 ? "s" : ""} · Updated {formatDate(deck.updated_at)}
                   </p>
                 </div>
                 <button
                   onClick={() => setPendingDelete(deck)}
                   aria-label={`Delete ${deck.name}`}
-                  className="ml-2 p-1 text-gray-400 hover:text-red-500 transition-[color,opacity] duration-150 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
+                  className="ml-2 p-1 text-ink-mute hover:text-coral-deep transition-[color,opacity] duration-150 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-gray-500 mb-4">
+              <div className="flex items-center gap-4 text-xs text-ink-mute mb-5">
                 <div>
-                  <span className={`font-medium ${deck.due_count > 0 ? "text-violet-700" : "text-gray-700"}`}>
+                  <span className={`font-medium ${deck.due_count > 0 ? "text-coral-deep" : "text-ink"}`}>
                     {deck.due_count}
                   </span>{" "}
                   due
                 </div>
                 <div>
-                  <span className="font-medium text-gray-700">{deck.cards_studied}</span> studied
+                  <span className="font-medium text-ink">{deck.cards_studied}</span> studied
                 </div>
                 <div>
-                  <span className="font-medium text-gray-700">{Number(deck.accuracy).toFixed(0)}%</span> accuracy
+                  <span className="font-medium text-ink">{Number(deck.accuracy).toFixed(0)}%</span> accuracy
                 </div>
               </div>
 

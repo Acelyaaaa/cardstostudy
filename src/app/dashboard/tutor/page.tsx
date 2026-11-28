@@ -11,6 +11,9 @@ type Conv = { id: number; topic: string | null };
 type DeckOption = { id: number; name: string };
 type Usage = { used: number; limit: number; messagesPerSession: number };
 
+const selectCls =
+  "h-9 rounded-full border border-line bg-white px-3.5 text-xs text-ink-soft focus:outline-none focus:ring-2 focus:ring-[#6e6291]/40";
+
 function TutorChat() {
   const { toast } = useToast();
   const searchParams = useSearchParams();
@@ -36,33 +39,6 @@ function TutorChat() {
       })
       .catch(() => {});
 
-  useEffect(() => {
-  fetch("/api/tutor")
-    .then((r) => r.json())
-    .then((d) => {
-      const list: Conv[] = d.conversations ?? [];
-      setConversations(list);
-      setUsage(d.usage ?? null);
-      
-      if (!searchParams.get("deckId") && list.length > 0) openSession(list[0].id);
-    })
-    .catch(() => {});
-  fetch("/api/decks")
-    .then((r) => r.json())
-    .then((d) => setDecks(d.decks ?? []))
-    .catch(() => {});
-}, []);
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, sending]);
-
-  const newSession = () => {
-    setActiveId(null);
-    setMessages([]);
-    setRemaining(null);
-  };
-
   const openSession = async (id: number) => {
     setLoadingSession(true);
     try {
@@ -77,6 +53,34 @@ function TutorChat() {
     } finally {
       setLoadingSession(false);
     }
+  };
+
+  useEffect(() => {
+    fetch("/api/tutor")
+      .then((r) => r.json())
+      .then((d) => {
+        const list: Conv[] = d.conversations ?? [];
+        setConversations(list);
+        setUsage(d.usage ?? null);
+        
+        if (!searchParams.get("deckId") && list.length > 0) openSession(list[0].id);
+      })
+      .catch(() => {});
+    fetch("/api/decks")
+      .then((r) => r.json())
+      .then((d) => setDecks(d.decks ?? []))
+      .catch(() => {});
+    
+  }, []);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, sending]);
+
+  const newSession = () => {
+    setActiveId(null);
+    setMessages([]);
+    setRemaining(null);
   };
 
   const send = async () => {
@@ -120,9 +124,9 @@ function TutorChat() {
     <div className="max-w-2xl mx-auto flex flex-col h-[calc(100dvh-8.5rem)] md:h-[calc(100dvh-4rem)]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">AI tutor</h1>
+          <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink">AI tutor</h1>
           {usage && (
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-ink-mute mt-0.5">
               {usage.used} of {usage.limit} free sessions used this month · {usage.messagesPerSession} messages per session
             </p>
           )}
@@ -133,7 +137,7 @@ function TutorChat() {
               value={activeId ?? ""}
               onChange={(e) => (e.target.value ? openSession(Number(e.target.value)) : newSession())}
               aria-label="Past sessions"
-              className="h-8 max-w-[160px] rounded-lg border border-gray-200 bg-white px-2 text-xs text-gray-600 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className={`${selectCls} max-w-[160px]`}
             >
               <option value="">Past sessions</option>
               {conversations.map((c) => (
@@ -147,20 +151,20 @@ function TutorChat() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto rounded-2xl border border-gray-100 bg-white p-4 space-y-3">
+      <div className="flex-1 overflow-y-auto rounded-[28px] border border-line bg-white p-5 space-y-3 shadow-soft">
         {loadingSession && (
           <div className="flex justify-center py-10">
-            <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+            <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
           </div>
         )}
 
         {!loadingSession && messages.length === 0 && (
           <div className="h-full flex flex-col items-center justify-center text-center px-4">
-            <div className="w-12 h-12 rounded-2xl bg-violet-50 flex items-center justify-center mb-4">
-              <Sparkles className="w-5 h-5 text-violet-600" />
+            <div className="w-14 h-14 rounded-3xl bg-coral-soft flex items-center justify-center mb-5">
+              <Sparkles className="w-5 h-5 text-coral-deep" />
             </div>
-            <p className="font-medium text-gray-800 mb-1">What are you stuck on?</p>
-            <p className="text-sm text-gray-400 mb-5 max-w-xs">
+            <p className="text-lg font-medium text-ink mb-1">What are you stuck on?</p>
+            <p className="text-sm text-ink-mute mb-6 max-w-xs">
               Ask about any concept, or pick one of your decks so the tutor knows what you&apos;re revising.
             </p>
             {decks.length > 0 && (
@@ -168,7 +172,7 @@ function TutorChat() {
                 value={deckId}
                 onChange={(e) => setDeckId(e.target.value)}
                 aria-label="Deck to use as context"
-                className="h-9 w-full max-w-xs rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className={`${selectCls} h-10 w-full max-w-xs`}
               >
                 <option value="">No deck (general question)</option>
                 {decks.map((d) => (
@@ -188,8 +192,8 @@ function TutorChat() {
             className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[85%] whitespace-pre-wrap text-sm leading-relaxed px-3.5 py-2.5 rounded-2xl ${
-                m.role === "user" ? "bg-violet-600 text-white" : "bg-gray-50 border border-gray-100 text-gray-800"
+              className={`max-w-[85%] whitespace-pre-wrap text-sm leading-relaxed px-4 py-2.5 rounded-3xl ${
+                m.role === "user" ? "bg-coral text-ink" : "bg-cream border border-line text-ink"
               }`}
             >
               {m.content}
@@ -199,9 +203,9 @@ function TutorChat() {
 
         {sending && (
           <div className="flex justify-start">
-            <div className="bg-gray-50 border border-gray-100 rounded-2xl px-3.5 py-3 flex gap-1">
+            <div className="bg-cream border border-line rounded-3xl px-4 py-3.5 flex gap-1">
               {[0, 1, 2].map((i) => (
-                <span key={i} className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+                <span key={i} className="w-1.5 h-1.5 rounded-full bg-ink-mute animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
               ))}
             </div>
           </div>
@@ -210,7 +214,7 @@ function TutorChat() {
       </div>
 
       {blocked && (
-        <p className="text-xs text-amber-600 mt-3">
+        <p className="text-xs text-[#8a5a1f] mt-3">
           {sessionsExhausted
             ? "You've used all your free tutor sessions this month. They reset on the 1st."
             : "This session has reached its message limit. Start a new session to continue."}
@@ -231,14 +235,14 @@ function TutorChat() {
           maxLength={1000}
           disabled={blocked}
           placeholder="Ask a question…"
-          className="flex-1 resize-none rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent disabled:opacity-50"
+          className="flex-1 resize-none rounded-3xl border border-line bg-white px-5 py-3 text-sm text-ink placeholder:text-ink-mute focus:outline-none focus:ring-2 focus:ring-[#6e6291]/40 focus:border-transparent disabled:opacity-50"
         />
-        <Button onClick={send} disabled={!input.trim() || sending || blocked} aria-label="Send" className="h-[52px] px-4">
+        <Button onClick={send} disabled={!input.trim() || sending || blocked} aria-label="Send" size="icon" className="h-[52px] w-[52px]">
           {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
         </Button>
       </div>
       {remaining !== null && remaining > 0 && (
-        <p className="text-xs text-gray-400 mt-2">{remaining} message{remaining !== 1 ? "s" : ""} left in this session</p>
+        <p className="text-xs text-ink-mute mt-2">{remaining} message{remaining !== 1 ? "s" : ""} left in this session</p>
       )}
     </div>
   );
@@ -249,7 +253,7 @@ export default function TutorPage() {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-[50vh]">
-          <Loader2 className="w-5 h-5 text-violet-600 animate-spin" />
+          <Loader2 className="w-5 h-5 text-ink-mute animate-spin" />
         </div>
       }
     >

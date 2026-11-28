@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { Outfit, Reenie_Beanie } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const hand = Reenie_Beanie({ subsets: ["latin"], weight: "400", variable: "--font-hand", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Cards to Study",
@@ -16,11 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider>
-      <html lang="en">
-        <head>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        </head>
+      <html lang="en" className={`${outfit.variable} ${hand.variable}`}>
         <body>{children}</body>
       </html>
     </ClerkProvider>

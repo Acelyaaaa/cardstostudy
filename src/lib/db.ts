@@ -6,13 +6,26 @@ if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL environment variable is not set");
 }
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-  max: 5,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 10000,
-});
+function createPool() {
+  const p = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
+    max: 5,
+    idleTimeoutMillis: 10000,
+    connectionTimeoutMillis: 10000,
+    keepAlive: true,
+  });
+  
+  p.on("error", (err) => {
+    console.warn("Idle database connection closed:", err.message);
+  });
+  return p;
+}
+
+
+const globalForPg = globalThis as unknown as { pgPool?: Pool };
+const pool = globalForPg.pgPool ?? createPool();
+if (process.env.NODE_ENV !== "production") globalForPg.pgPool = pool;
 
 export const db = {
   query: (text: string, params?: unknown[]) => pool.query(text, params),
@@ -50,6 +63,7 @@ export async function createUser(clerkId: string, email: string, name: string) {
 export async function deleteUser(userId: number) {
   await db.query("DELETE FROM users WHERE id = $1", [userId]);
 }
+
 
 export async function getUserDecks(userId: number) {
   const r = await db.query(
@@ -318,7 +332,6 @@ export async function updateStreak(userId: number) {
     [streak, today, userId]
   );
 }
-
 
 
 export async function getTutorUsage(userId: number, tier?: string | null) {

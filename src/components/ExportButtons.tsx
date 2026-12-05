@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FileDown, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
-import { buildNotesPdf, exportFileName, savePdf, type ExportCard } from "@/lib/export";
+import { buildNotesPdf, downloadPdf, exportFileName, type ExportCard } from "@/lib/export";
 
 export default function ExportButtons({
   deckName,
@@ -16,20 +16,19 @@ export default function ExportButtons({
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [bytes, setBytes] = useState<Uint8Array | null>(null);
-  const [error, setError] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const [buildError, setBuildError] = useState(false);
 
   
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
     setBytes(null);
-    setError(false);
+    setBuildError(false);
     buildNotesPdf(deckName, cards)
       .then((b) => !cancelled && setBytes(b))
       .catch((e) => {
-        console.error("PDF build failed:", e);
-        if (!cancelled) setError(true);
+        console.warn("PDF build failed:", e);
+        if (!cancelled) setBuildError(true);
       });
     return () => {
       cancelled = true;
@@ -38,25 +37,16 @@ export default function ExportButtons({
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !saving && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, saving]);
+  }, [open]);
 
-  const save = async () => {
-    if (!bytes || saving) return; 
-    setSaving(true);
-    try {
-      const result = await savePdf(bytes, exportFileName(deckName));
-      if (result === "saved") {
-        toast("Notes saved as PDF");
-        setOpen(false);
-      }
-    } catch (e) {
-      toast(e instanceof Error ? e.message : "Couldn't save the file", "error");
-    } finally {
-      setSaving(false);
-    }
+  const download = () => {
+    if (!bytes) return;
+    downloadPdf(bytes, exportFileName(deckName));
+    toast("Notes downloaded");
+    setOpen(false);
   };
 
   if (cards.length === 0) return null;
@@ -75,7 +65,7 @@ export default function ExportButtons({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            onClick={() => !saving && setOpen(false)}
+            onClick={() => setOpen(false)}
             role="dialog"
             aria-modal="true"
             aria-label="Notes preview"
@@ -95,7 +85,6 @@ export default function ExportButtons({
                 </div>
                 <button
                   onClick={() => setOpen(false)}
-                  disabled={saving}
                   aria-label="Close"
                   className="text-ink-mute hover:text-ink transition-colors duration-150"
                 >
@@ -125,17 +114,19 @@ export default function ExportButtons({
                 </article>
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-6 py-4 border-t border-line">
-                <p className="text-xs text-coral-deep">{error ? "We couldn't prepare the PDF. Please try again." : ""}</p>
+              <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-line">
+                <p className="text-xs text-coral-deep flex-1 min-w-[200px]">
+                  {buildError ? "We couldn't prepare the PDF. Please try again." : ""}
+                </p>
                 <div className="flex gap-2">
-                  <Button variant="outline" onClick={() => setOpen(false)} disabled={saving}>Close</Button>
-                  <Button onClick={save} disabled={!bytes || saving} className="gap-2">
-                    {bytes && !saving ? (
+                  <Button variant="outline" onClick={() => setOpen(false)}>Close</Button>
+                  <Button onClick={download} disabled={!bytes} className="gap-2">
+                    {bytes ? (
                       <FileDown className="w-4 h-4" />
                     ) : (
-                      !error && <Loader2 className="w-4 h-4 animate-spin" />
+                      !buildError && <Loader2 className="w-4 h-4 animate-spin" />
                     )}
-                    Save as PDF
+                    Download PDF
                   </Button>
                 </div>
               </div>

@@ -18,7 +18,7 @@ function slug(name: string) {
 }
 
 export function exportFileName(deckName: string) {
-  return `${slug(deckName)}.pdf`;
+  return `${slug(deckName)}-notes.pdf`;
 }
 
 
@@ -64,7 +64,7 @@ function wrap(text: string, font: PDFFont, size: number, maxWidth: number): stri
       if (font.widthOfTextAtSize(word, size) <= maxWidth) {
         line = word;
       } else {
-        // very long word: split by character
+        
         let chunk = "";
         for (const ch of word) {
           if (font.widthOfTextAtSize(chunk + ch, size) > maxWidth) {
@@ -98,7 +98,7 @@ function measure(deckName: string, cards: ExportCard[], fonts: Fonts, s: number)
   return { titleLines, items, gap, total };
 }
 
-/** Builds an A4 PDF of the deck as study notes: one page when it fits, otherwise more. */
+
 export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Promise<Uint8Array> {
   const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
 
@@ -115,7 +115,7 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
     if (!regularBytes || !boldBytes) throw new Error("font files unavailable");
     const fontkit = (await import("@pdf-lib/fontkit")).default;
     doc.registerFontkit(fontkit);
-    // subset: false embeds the whole font. Subsetting can drop glyphs and leave letters missing.
+    
     fonts = {
       regular: await doc.embedFont(regularBytes, { subset: false }),
       bold: await doc.embedFont(boldBytes, { subset: false }),
@@ -130,7 +130,7 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
     };
   }
 
-  // Shrink the text a little, if needed, so everything stays on one page.
+  // everything stays on same page
   let s = 1;
   let m = measure(deckName, cards, fonts, s);
   while (m.total > AVAILABLE_H && s > 0.76) {
@@ -147,7 +147,7 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
   const BODY = rgb(0.216, 0.255, 0.318);
   const MUTED = rgb(0.612, 0.639, 0.686);
   const RULE = rgb(0.9, 0.91, 0.925);
-  const VIOLET = rgb(0.427, 0.157, 0.851);
+  const ACCENT = rgb(0.804, 0.741, 0.949); // #cdbdf2
 
   let page = doc.addPage([PAGE_W, PAGE_H]);
   let y = PAGE_H - MARGIN;
@@ -197,11 +197,11 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
       });
     }
     cy -= 6 * s;
-    page.drawRectangle({ x: MARGIN, y: cy, width: 3, height: y - cy, color: VIOLET });
+    page.drawRectangle({ x: MARGIN, y: cy, width: 3, height: y - cy, color: ACCENT });
     y = cy - m.gap;
   });
 
-  
+  //footer
   const pages = doc.getPages();
   pages.forEach((p, i) => {
     p.drawText("Cards to Study", { x: MARGIN, y: 28, size: 8, font: fonts.regular, color: MUTED });
@@ -220,41 +220,9 @@ export async function buildNotesPdf(deckName: string, cards: ExportCard[]): Prom
   return doc.save();
 }
 
-type SavePicker = (options: unknown) => Promise<{
-  createWritable: () => Promise<{ write: (data: Blob) => Promise<void>; close: () => Promise<void> }>;
-}>;
 
-
-export async function savePdf(bytes: Uint8Array, fileName: string): Promise<"saved" | "cancelled"> {
+export function downloadPdf(bytes: Uint8Array, fileName: string) {
   const blob = new Blob([bytes as unknown as BlobPart], { type: "application/pdf" });
-  const picker = (window as unknown as { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
-
-  if (picker) {
-    let handle: Awaited<ReturnType<SavePicker>> | null = null;
-    try {
-      handle = await picker.call(window, {
-        suggestedName: fileName,
-        types: [{ description: "PDF document", accept: { "application/pdf": [".pdf"] } }],
-      });
-    } catch (e) {
-      if (e instanceof DOMException && e.name === "AbortError") return "cancelled";
-      console.error("Save window unavailable, using a normal download:", e);
-    }
-
-    if (handle) {
-      try {
-        const writable = await handle.createWritable();
-        await writable.write(blob);
-        await writable.close();
-        return "saved";
-      } catch (e) {
-        console.error("Couldn't write the file:", e);
-        const reason = e instanceof Error ? e.name : "unknown error";
-        throw new Error(`Couldn't save the file (${reason}). Please try another folder.`);
-      }
-    }
-  }
-
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -263,5 +231,4 @@ export async function savePdf(bytes: Uint8Array, fileName: string): Promise<"sav
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return "saved";
 }

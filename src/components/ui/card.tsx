@@ -2,7 +2,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-export const Card = React.forwardRef
+export const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(function Card({ className, ...props }, ref) {
@@ -18,7 +18,7 @@ export const Card = React.forwardRef
   );
 });
 
-export const CardHeader = React.forwardRef
+export const CardHeader = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(function CardHeader({ className, ...props }, ref) {
@@ -31,7 +31,7 @@ export const CardHeader = React.forwardRef
   );
 });
 
-export const CardTitle = React.forwardRef
+export const CardTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(function CardTitle({ className, ...props }, ref) {
@@ -47,7 +47,7 @@ export const CardTitle = React.forwardRef
   );
 });
 
-export const CardContent = React.forwardRef
+export const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(function CardContent({ className, ...props }, ref) {
